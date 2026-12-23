@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light;--ink:#20162e;--k:#2fb8a6;--b:#c3a6ff;--z:#fff}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior-x:none}
 body{margin:0;background:var(--z);color:var(--ink);font:500 17px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body.k{--z:var(--k)}body.b{--z:var(--b)}
 main{max-width:460px;margin:auto;padding:16px;min-height:100%}
@@ -44,7 +44,7 @@ button:not(.bant):not(.kr){box-shadow:0 4px 0 rgba(32,22,46,.22)}button:not(.ban
 .kutu{box-shadow:0 6px 0 rgba(32,22,46,.16)}.puanlar i{box-shadow:0 3px 0 rgba(32,22,46,.16)}
 .bant canvas,.bant .tepsi{max-width:230px;margin:auto}.resim canvas{max-width:300px;margin:auto}
 #tuval{max-width:min(100%,62vh);margin:auto}
-body.oyun main{display:flex;flex-direction:column}body.oyun #tuval{width:min(100%,62vh)}
+body.oyun main{display:flex;flex-direction:column}body.oyun #tuval{width:min(calc(100% - 44px),62vh)}body.k.oyun main{touch-action:none}
 #gorev small{display:block;font-size:15px;font-weight:500;text-align:center}
 .sahne{width:min(100%,52vh);margin:26px auto 24px}
 .tepsi{--gx:0;--gy:1;--g:none;position:relative;aspect-ratio:1;background:#4a3390;border-radius:28px;padding:13px;box-shadow:calc(var(--gx)*9px) calc(var(--gy)*9px) 0 #2c1c60,calc(var(--gx)*17px) calc(var(--gy)*17px) 20px rgba(40,15,90,.4);transition:box-shadow .9s}
@@ -65,6 +65,7 @@ body.oyun .sahne{margin:auto}
 body.ark{--z:#ffd23f}.alt button{font-size:19px}
 @media(prefers-reduced-motion:no-preference){#say span{display:block;animation:vur .35s ease-out}@keyframes vur{from{transform:scale(1.7);opacity:0}}}
 @media(max-height:700px){#say{height:50px;line-height:50px;font-size:46px}}
+#uyar{position:fixed;left:50%;bottom:28px;translate:-50% 20px;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:#20162e;color:#fff;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:.2s;z-index:9}#uyar.ac{opacity:1;translate:-50% 0}
 </style></head><body><main id="m"></main>
 <script>
 {
@@ -79,7 +80,7 @@ const yaz=()=>{try{localStorage.setItem('iki.oyun3',JSON.stringify(K))}catch(e){
 const seri=g=>{let n=bugun(),s=0;if(K.gun[g][n]==null)n--;while(K.gun[g][n]!=null){s++;n--}return s};
 const ond=x=>x.toFixed(1).replace('.',',');
 const G={
- k:{ad:'Tam Ortadan',kural:'Bıçağı kenardan sok, karşıya kadar kes. İki parça eşit olsun.',yaz:s=>ond(s/10),iyi:(a,b)=>a-b,tohum:11},
+ k:{ad:'Tam Ortadan',kural:'Şeklin kenarından başla, karşıya kadar kes. Yukarıdan da kesebilirsin, yandan da. İki parça eşit olsun.',yaz:s=>ond(s/10),iyi:(a,b)=>a-b,tohum:11},
  b:{ad:'Bir Bakışta',kural:'Kırmızı karelerin yerini aklında tut. Tepsi dönebilir, ters çevrilebilir. Sonra aynı karelere dokun. 3 hakkın var.',yaz:s=>s+' kare',iyi:(a,b)=>a-b,tohum:33}};
 const tohum=(g,id)=>+id.slice(1)*7919+G[g].tohum*1e6+(id[0]==='p'?5e8:0);
 let ac=null,tik=0,nesil=0;
@@ -87,7 +88,21 @@ const ses=(f,d=.09,tip='triangle')=>{try{ac=ac||new AudioContext();const o=ac.cr
 const R={k:'<canvas class="afis" aria-hidden="true"></canvas>',b:'<div class="egik" aria-hidden="true"><div class="tepsi"><div class="ig" style="grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))">'+[0,1,0,1,0,0,0,1,1].map(c=>`<span class="kr${c?' r0':''}"></span>`).join('')+'</div></div></div>'};
 const IK={geri:'M64 14L28 50l36 36 11-11-25-25 25-25z'};
 const ik=(k,l)=>`<button data-a="${k}" aria-label="${l}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${IK[k]}" fill="currentColor"/></svg></button>`;
-const temiz=c=>{clearInterval(tik);nesil++;document.body.className=c;document.body.style.removeProperty('--z');scrollTo(0,0)};
+const temiz=c=>{clearInterval(tik);nesil++;document.body.className=c;document.body.style.removeProperty('--z');scrollTo(0,0);if(c!=='ana')katman();else if($('uyar'))$('uyar').className=''};
+/* Telefonun geri hareketi: oyunun ortasında tek geri çıkarmaz, öteki ekranlarda ana ekrana döner. */
+let sonGeri=0;
+const katman=()=>{if(!(history.state&&history.state.o))history.pushState({o:1},'')};
+const uyar=t=>{let e=$('uyar');if(!e){e=document.createElement('div');e.id='uyar';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.className='ac';clearTimeout(uyar.z);uyar.z=setTimeout(()=>e.className='',2500)};
+const anaMi=()=>document.body.classList.contains('ana');
+addEventListener('popstate',()=>{
+ if(history.state&&history.state.o)return;
+ if(anaMi()){history.back();return} /* ana ekranda geri, sayfadan çıkar */
+ const t=performance.now();
+ if(document.body.classList.contains('oyun')&&!(sonGeri&&t-sonGeri<2500)){sonGeri=t;katman();uyar('Çıkmak için bir daha geri yap');return}
+ sonGeri=0;ana()});
+/* iPhone: kenardan başlayan parmağı tarayıcıya bırakma */
+document.addEventListener('touchstart',e=>{const x=e.touches[0].clientX;if($('tuval')&&(x<44||x>innerWidth-44)&&!e.target.closest('button'))e.preventDefault()},{passive:false});
+
 
 /* ===== TAM ORTADAN ===== */
 const alan=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}return Math.abs(a/2)};
@@ -224,11 +239,11 @@ function kesBasla(id){
    if(o.p>6&&o.p<94){birak();kes(o);return}
    k.iz=k.bas=null;a=h.pt}
   son=q};
- c.onpointerdown=e=>{if(k.bitti||k.rs.length>4)return;try{c.setPointerCapture(e.pointerId)}catch(_){}birak();const S=k.S[k.rs.length],q=yer(e);
-  if(icinde(S.p,q[0],q[1])){const n=enYakin(S,q);if(n.d>9){$('msg').textContent='Kesmeye kenardan başla.';return}k.bas=n;k.iz=[n.pt,q]}
+ $('m').onpointerdown=e=>{if(!$('tuval')||e.target.closest('button')||k.bitti||k.rs.length>4)return;try{c.setPointerCapture(e.pointerId)}catch(_){}birak();const S=k.S[k.rs.length],q=yer(e);
+  if(icinde(S.p,q[0],q[1])){const n=enYakin(S,q);if(n.d>12){$('msg').textContent='Kesmeye kenardan başla.';return}k.bas=n;k.iz=[n.pt,q]}
   son=q;k.el=q;kesCiz()};
  c.onpointermove=e=>{if(!son)return;const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const v of L.length?L:[e]){if(!son)return;const q=yer(v);k.el=q;ilerle(q)}if(son)kesCiz()};
- c.onpointerup=c.onpointercancel=()=>{if(!son)return;const y=k.iz;birak();if(y)$('msg').textContent='Yarıda bırakma, karşıya kadar kes.';kesCiz()};
+ c.onpointerup=c.onpointercancel=e=>{if(!son)return;const y=k.iz;birak();if(y)$('msg').textContent=e.type==='pointercancel'?'Kesim yarıda kaldı, yeniden kes.':'Yarıda bırakma, karşıya kadar kes.';kesCiz()};
  kesTur();
 }
 function kesTur(){
