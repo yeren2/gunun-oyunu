@@ -4,6 +4,7 @@
 <meta property="og:title" content="Günün iki oyunu">
 <meta property="og:description" content="Tam ortadan kes, bir bakışta ezberle. Bugün kaçıncı olacaksın?">
 <meta name="claude:search" content="Two small daily mobile games on one page: cut a pizza, fried egg, donut, cookie or cake into two equal halves with a freehand knife stroke, and memorise red squares on a tray before it turns or flips, through levels from 3x3 to 5x5. Same puzzles for everyone each day, with streaks, friends by code and a daily ranking. Chunky illustrated food on a picnic cloth and glossy tiles on a tray, teal and lilac. Tam Ortadan, Bir Bakışta.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="icon" href="ikon-192.png"><meta name="theme-color" content="#20162e"><meta name="apple-mobile-web-app-title" content="Günün oyunu">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
 <style>
@@ -61,16 +62,22 @@ body.oyun main{display:flex;flex-direction:column}body.oyun #tuval{width:min(cal
 body.oyun .sahne{margin:auto}
 #can{width:66px;display:flex;gap:5px;justify-content:flex-end}#can i{width:17px;height:17px;border-radius:5px;background:#f23a4d;box-shadow:0 2px 0 #a3142b}#can .bos{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);opacity:.45}
 .kutu h2{font-size:26px;margin-bottom:8px}.kutu h3{font-size:16px;margin:16px 0 6px}.liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}.liste li{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px;border-radius:14px;background:#f5f0fa}.liste li>span{flex:1;font-weight:700;overflow-wrap:anywhere}.liste li>b{width:22px;font-size:20px;font-weight:900}.liste em{font-style:normal;font-weight:900;white-space:nowrap}.liste small{font-size:14px;min-width:58px;text-align:right;white-space:nowrap}.liste .ben{background:var(--ink);color:#fff}.liste button{min-height:44px;padding:0 12px;font-size:15px}
-.ikinci{width:100%;margin-top:12px;background:#f0e9f8}.ornek{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff0b8;font-size:14px}.hata,#msg2{min-height:24px;margin-top:6px;font-size:15px;font-weight:700}.kodum{font-size:34px;font-weight:900;letter-spacing:.08em;user-select:all;-webkit-user-select:all}
+.ikinci{width:100%;margin-top:12px;background:#f0e9f8}.hata,#msg2{min-height:24px;margin-top:6px;font-size:15px;font-weight:700}.kodum{font-size:34px;font-weight:900;letter-spacing:.08em;user-select:all;-webkit-user-select:all}
 body.ark{--z:#ffd23f}.alt button{font-size:19px}
 @media(prefers-reduced-motion:no-preference){#say span{display:block;animation:vur .35s ease-out}@keyframes vur{from{transform:scale(1.7);opacity:0}}}
 @media(max-height:700px){#say{height:50px;line-height:50px;font-size:46px}}
 #uyar{position:fixed;left:50%;bottom:28px;translate:-50% 20px;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:#20162e;color:#fff;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:.2s;z-index:9}#uyar.ac{opacity:1;translate:-50% 0}
 .surp{display:inline-block;padding:2px 12px;border-radius:10px;background:#20162e;color:#fff}
+.liste .tp{width:44px;padding:0;font-size:22px;line-height:1;border-radius:12px;flex:none;background:#fff}.liste .tp:not(.atti){filter:grayscale(1);opacity:.65}.liste .emo{background:none;padding:0;gap:5px;justify-content:space-between}.liste .emo button{flex:1;padding:0;font-size:25px;min-height:50px;background:#fff0b8}.liste .bos{width:44px;flex:none}
+.gelen{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff0b8;font-weight:700}.tac{margin:8px 0;font-size:18px}.kucuk{font-size:14px;margin-top:10px}.yarin{margin-top:14px;padding-top:12px;border-top:2px dashed #d9cfe6}.adim{padding-left:22px;margin:8px 0;display:grid;gap:8px}#hf .liste{margin-top:10px}.link{background:none;box-shadow:none!important;text-decoration:underline;width:100%;margin-top:6px}
+.alev{width:1em;height:1.25em;display:block;flex:none;overflow:visible}.a1{fill:#ff5a1f}.a2{fill:#ffa51f}.a3{fill:#ffe75a}.sonuk .a1{fill:#b7adc4}.sonuk .a2{fill:#d3cbdd}.sonuk .a3{fill:#ece7f2}.alevb{display:flex;align-items:center;gap:16px}.alevb>.alev{font-size:58px}.alevb h2{margin:0}
+.hafta{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px;text-align:center;font-size:13px;font-weight:700}.hafta i{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#f0e9f8;font-style:normal;font-size:22px;margin-bottom:3px}.hafta i.yan{background:#ffe3c2}.hafta i.izin{background:#cfe8ff;color:#1d5f9e}.hafta .bug i{box-shadow:inset 0 0 0 3px var(--ink)}
+.alt{display:flex;justify-content:space-around;align-items:center}.alt .ates{display:flex;align-items:center;gap:8px;text-decoration:none!important;border:0}.alt .ates .alev{font-size:26px}
+@media(prefers-reduced-motion:no-preference){.alevb>.alev:not(.sonuk) .a1,.ates .alev:not(.sonuk) .a1{animation:yan 1.1s ease-in-out infinite alternate}.alevb>.alev:not(.sonuk) .a2,.ates .alev:not(.sonuk) .a2{animation:yan .8s ease-in-out infinite alternate-reverse}.alev path{transform-origin:50% 95%;transform-box:view-box}@keyframes yan{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.95,1.06) skewX(3deg)}}}
 </style></head><body><main id="m"></main>
 <script>
 {
-/* Supabase projesinin adresi ve herkese açık (publishable/anon) anahtarı. Boşsa örnek kişilerle çalışır. Gizli (secret/service_role) anahtar buraya YAZILMAZ. */
+/* Supabase projesinin adresi ve herkese açık (publishable/anon) anahtarı. Gizli (secret/service_role) anahtar buraya YAZILMAZ. */
 const AYAR={url:'https://awlgfkixwdrowxfteejs.supabase.co',anahtar:'sb_publishable_5u8Ibf3DTLqoFrmxHuQouQ_lKM1Wu2Z'};
 const $=i=>document.getElementById(i),TAU=Math.PI*2,sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -78,7 +85,20 @@ const kar=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=
 const GUN0=Date.UTC(2026,11,23),bugun=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-GUN0)/864e5)+1};
 let K={gun:{k:{},b:{}},acik:{},ad:''};try{K=Object.assign(K,JSON.parse(localStorage.getItem('iki.oyun3')||'{}'))}catch(e){}
 const yaz=()=>{try{localStorage.setItem('iki.oyun3',JSON.stringify(K))}catch(e){}};
-const seri=g=>{let n=bugun(),s=0;if(K.gun[g][n]==null)n--;while(K.gun[g][n]!=null){s++;n--}return s};
+/* ===== alevli seri: iki oyundan biri yeter; pazartesiden pazara bir gün kaçırma hakkı var ===== */
+const haftaNo=d=>Math.floor((d+1)/7),oynadiMi=d=>!!(K.gun.k[d]||K.gun.b[d]);
+function alevHesap(b=bugun()){
+ let n=0,kul=-1;const izinli=[];
+ for(let d=1;d<=b;d++){if(oynadiMi(d))n++;else if(d<b&&n){const w=haftaNo(d);if(kul===w)n=0;else{kul=w;izinli.push(d)}}}
+ return{n,izin:kul!==haftaNo(b),izinli,bugun:oynadiMi(b)};
+}
+const alevSvg=(yan=true)=>`<svg class="alev${yan?'':' sonuk'}" viewBox="0 0 64 80" aria-hidden="true"><path class="a1" d="M33 2c3 13 24 23 24 46a25 26 0 0 1-50 0c0-11 6-17 10-24 2 5 4 7 7 8C22 20 26 10 33 2z"/><path class="a2" d="M34 28c2 9 13 14 13 27a15 16 0 0 1-30 0c0-7 4-11 7-15 1 3 3 4 5 5-1-7 1-12 5-17z"/><path class="a3" d="M33 48c1 5 7 8 7 14a8 9 0 0 1-16 0c0-6 6-8 9-14z"/></svg>`;
+function alevKutu(){
+ const b=bugun(),a=alevHesap(b),p=haftaNo(b)*7-1;
+ return`<div class="kutu alevk"><div class="alevb">${alevSvg(a.bugun)}<div><h2>${a.n?`${a.n} günlük alev`:'Alevin henüz yanmadı'}</h2><p>${a.bugun?'Bugün yandı. Yarın da gel, sönmesin.':a.n?'Bugün daha yakmadın. Bir oyun yeter.':'Bugün bir oyun oyna, alevi yak.'}</p></div></div>
+ <div class="hafta">${['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map((g,i)=>{const d=p+i,o=oynadiMi(d),z=a.izinli.includes(d);return`<span class="${d===b?'bug':''}"><i class="${o?'yan':z?'izin':''}" role="img" aria-label="${g}: ${o?'oynadın':z?'izin günü':d>b?'gelmedi':'oynamadın'}">${o?alevSvg():z?'☂':''}</i>${g}</span>`}).join('')}</div>
+ <p class="kucuk">${a.izin?'☂ Bu hafta 1 gün kaçırma hakkın var. Kaçırırsan alevin sönmez.':'☂ Bu haftaki kaçırma hakkını kullandın. Pazartesi yenilenir.'}</p></div>`;
+}
 const ond=x=>x.toFixed(1).replace('.',',');
 const G={
  k:{ad:'Tam Ortadan',kural:'Şeklin kenarından başla, karşıya kadar kes. Yukarıdan da kesebilirsin, yandan da. İki parça eşit olsun.',yaz:s=>ond(s/10),iyi:(a,b)=>a-b,tohum:11},
@@ -89,7 +109,7 @@ const ses=(f,d=.09,tip='triangle')=>{try{ac=ac||new AudioContext();const o=ac.cr
 const R={k:'<canvas class="afis" aria-hidden="true"></canvas>',b:'<div class="egik" aria-hidden="true"><div class="tepsi"><div class="ig" style="grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))">'+[0,1,0,1,0,0,0,1,1].map(c=>`<span class="kr${c?' r0':''}"></span>`).join('')+'</div></div></div>'};
 const IK={geri:'M64 14L28 50l36 36 11-11-25-25 25-25z'};
 const ik=(k,l)=>`<button data-a="${k}" aria-label="${l}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${IK[k]}" fill="currentColor"/></svg></button>`;
-const temiz=c=>{clearInterval(tik);nesil++;document.body.className=c;document.body.style.removeProperty('--z');scrollTo(0,0);if(c!=='ana')katman();else if($('uyar'))$('uyar').className=''};
+const temiz=c=>{clearInterval(tik);nesil++;document.body.className=c;document.body.style.removeProperty('--z');scrollTo(0,0);if(location.hash&&!uygulama())history.replaceState(history.state,'',location.pathname+location.search);if(c!=='ana')katman();else if($('uyar'))$('uyar').className=''};
 /* Telefonun geri hareketi: oyunun ortasında tek geri çıkarmaz, öteki ekranlarda ana ekrana döner. */
 let sonGeri=0;
 const katman=()=>{if(!(history.state&&history.state.o))history.pushState({o:1},'')};
@@ -407,27 +427,10 @@ function bakDokun(i){
 }
 
 /* ===== sunucu: arkadaşlar ve günlük sıralama ===== */
-const canli=!!AYAR.url,esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 async function rpc(ad,v){
- if(!canli)return ornek(ad,v);
  const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
  try{const r=await fetch(`${AYAR.url}/rest/v1/rpc/${ad}`,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:AYAR.anahtar},body:JSON.stringify(v)}),j=await r.json();if(!r.ok)throw Error(j.message||'sunucu');return j}finally{clearTimeout(t)}
-}
-/* Sunucu bağlı değilken ekranları göstermek için örnek kişiler; ekranda örnek olduğu yazar. */
-function ornek(ad,v){
- const o=K.or=K.or||{ark:['Ece','Mert','Zeynep'],ist:['Deniz'],bek:[]},puan=(g,n,x)=>{const r=rng(n*131+g.charCodeAt(0)*977+x*7919),u=r();return g==='k'?{puan:Math.round(990-u*u*420),sure:Math.round(140+r()*500)}:{puan:Math.round(8+u*46),sure:Math.round(150+r()*900)}},once=(a,b)=>b.puan-a.puan||a.sure-b.sure;
- const id=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;
- if(ad==='uye_ol')return{anahtar:'ornek',kod:'K7MP4X',ad:v.p_ad.trim().slice(0,16)};
- if(ad==='ad_degis')return{ad:v.p_ad.trim().slice(0,16)};
- if(ad==='siralama'){const g=v.p_oyun,n=v.p_gun,m=K.gun[g][n],b=m&&{ad:K.ad,ben:true,oynadi:true,puan:m.s,sure:m.t},t=Array.from({length:411},(_,i)=>puan(g,n,i));
-  return{toplam:t.length+(b?1:0),sira:b?t.filter(x=>once(x,b)<0).length+1:null,arkadaslar:[...(b?[b]:[{ad:K.ad,ben:true,oynadi:false}]),...o.ark.map((a,i)=>i===2?{ad:a,oynadi:false}:{ad:a,oynadi:true,...(b?puan(g,n,id(a)%5000+500):{})})].sort((x,y)=>(y.oynadi-x.oynadi)||(b?once(x,y):0))}}
- if(ad==='arkadaslarim')return{ad:K.ad,kod:K.ben.kod,arkadaslar:o.ark.map(a=>({id:a,ad:a})),istekler:o.ist.map(a=>({id:a,ad:a})),bekleyen:o.bek};
- let r={tamam:true};
- if(ad==='arkadas_ekle'){const k=v.p_kod.toUpperCase().replace(/[^A-Z0-9]/g,'');r={durum:k===K.ben.kod?'kendin':k.length!==6?'yok':'istek'};if(r.durum==='istek'&&!o.bek.includes(k))o.bek.push(k)}
- if(ad==='istek_cevap'){o.ist=o.ist.filter(a=>a!==v.p_id);if(v.p_kabul)o.ark.push(v.p_id)}
- if(ad==='arkadas_sil')o.ark=o.ark.filter(a=>a!==v.p_id);
- if(ad==='hesabi_sil')delete K.or;
- yaz();return r;
 }
 /* bekleyen skorları yolla; internet yoksa sonraki açılışta yeniden dener */
 async function gonder(){
@@ -436,20 +439,53 @@ async function gonder(){
   try{await rpc('skor_yaz',{p_anahtar:K.ben.anahtar,p_oyun:g,p_gun:q,p_puan:x.s,p_sure:x.t});x.git=1}catch(e){if(/gecersiz/.test(e.message))x.git=2;else throw e}yaz()}
 }
 const zaman=t=>t<600?ond(t/10)+' sn':`${t/600|0}:${String(Math.floor(t%600/10)).padStart(2,'0')}`;
-const uyari=()=>canli?'':'<p class="ornek">Bu bir deneme: buradaki kişiler ve sıralama örnek. Sunucu bağlanınca gerçekleri gelecek.</p>';
-const katilKutu=y=>`<h2>${y}</h2><label for="ad">Adın (yalnız arkadaşların görür)</label><input id="ad" maxlength="16" autocomplete="off"><p id="msg2" class="hata" aria-live="polite"></p><button class="big" data-a="katil">Sıralamaya gir</button>`;
+const katilKutu=y=>`<h2>${y}</h2><label for="ad">Adın (yalnız arkadaşların görür)</label><input id="ad" maxlength="16" autocomplete="off"><p id="msg2" class="hata" aria-live="polite"></p><button class="big" data-a="katil">Sıralamaya gir</button><button class="link" data-a="hesap">Hesabım var</button>`;
 function siraCumle({toplam:t,sira:s}){
  const y=Math.max(1,Math.ceil(s/t*100));
  if(t<2)return['Bugün ilk oynayan sensin','Sıralama başkaları oynadıkça dolacak.'];
  if(s===1)return['Bugün birincisin!',`${t} kişi oynadı.`];
  return t>=100&&y<=50?[`Bugün en iyi %${y} içindesin`,`${t} kişi arasında ${s}. sıradasın.`]:[`Bugün ${s}. sıradasın`,`${t} kişi oynadı.`];
 }
+/* ===== emoji, haftalık kupa, bildirim ===== */
+const EMO=['😂','😎','🔥','👏','😱','🐢'];
+const kalanSure=()=>{const d=new Date(),y=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),m=Math.max(1,Math.round((y-d)/6e4));return m>59?`${m/60|0} sa ${m%60} dk`:m+' dk'};
+const yarin=g=>{const n=bugun()+1,M=g==='k'&&MOD[HAFTA[(n+1)%7]];return`<p class="yarin">${M?`Yarının sürprizi: <b>${M.ad}</b><br>`:''}Yeni oyun ${kalanSure()} sonra</p>`};
+async function haftaYukle(){
+ const e=$('hf'),n=nesil;if(!e||!K.ben)return;
+ try{const r=await rpc('hafta',{p_anahtar:K.ben.anahtar,p_gun:bugun()});if(nesil!==n)return;const L=r.liste;e.hidden=false;
+  e.innerHTML=`<h2>Haftalık kupa</h2><p>${r.kalan?`Pazar gecesi bitiyor, ${r.kalan} gün kaldı.`:'Bugün son gün!'}</p>${r.gecen?`<p class="tac">👑 Geçen haftanın birincisi: <b>${r.gecen.ben?'Sen':esc(r.gecen.ad)}</b></p>`:''}<ol class="liste">${L.map((x,i)=>`<li class="${x.ben?'ben':''}"><b>${i+1}</b><span>${x.ben?'Sen':esc(x.ad)}</span><em>${+x.puan} puan</em></li>`).join('')}</ol><p class="kucuk">${L.length<2?'Arkadaş ekle, kupa başlasın. ':''}Her gün iki oyundan toplam 200 puana kadar. Oynamadığın gün sıfır.</p>`;
+ }catch(h){}
+}
+/* telefon bildirimi: tarayıcı neyi destekliyorsa ona göre */
+const uygulama=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const bilDurum=()=>{if(!('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window))return iOS&&!uygulama()?'ios':'yok';return Notification.permission==='denied'?'kapali':K.bil&&Notification.permission==='granted'?'acik':'ac'};
+const bilIc=()=>({
+ ac:'<h2>Geçilince haberin olsun</h2><p>Arkadaşın seni geçince ya da emoji atınca telefonuna bildirim gelsin. Bir de oynamadığın akşamlar tek hatırlatma.</p><button class="big" data-a="bilAc">Bildirimleri aç</button>',
+ acik:'<h2>Bildirimler açık</h2><button class="ikinci" data-a="bilKapa">Bildirimleri kapat</button>',
+ kapali:'<h2>Bildirimler kapalı</h2><p>Bu siteye bildirim izni verilmemiş. Tarayıcının site ayarlarından izin verip sayfayı yenile.</p>',
+ ios:'<h2>Geçilince haberin olsun</h2><p>iPhone’da bildirim için oyunu ana ekrana eklemen gerekiyor.</p><button class="big" data-a="iosYol">Nasıl yapılır?</button>',
+ yok:'<h2>Geçilince haberin olsun</h2><p>Bu tarayıcı bildirim gösteremiyor. Oyunu Chrome’da açıp hesabını oraya taşı.</p><button class="ikinci" data-a="tasi">Taşıma kodu al</button>'}[bilDurum()]);
+const bilKutu=()=>`<div class="kutu" id="bil">${bilIc()}<p id="msg3" class="hata" aria-live="polite"></p></div>`;
+const bilYaz=t=>{const e=$('msg3');if(e)e.textContent=t},bilYenile=()=>{const e=$('bil');if(e)e.innerHTML=bilIc()+'<p id="msg3" class="hata" aria-live="polite"></p>'};
+async function aboneOl(){
+ const r=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const{acik}=await rpc('itme_anahtar',{});if(!acik)throw Error('anahtar yok');
+ const h=atob(acik.replace(/-/g,'+').replace(/_/g,'/')),a=Uint8Array.from(h,c=>c.charCodeAt(0)),s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:a});
+ await rpc('abone_ol',{p_anahtar:K.ben.anahtar,p_uc:s.endpoint});K.bil=bugun();yaz();
+}
+const aboneCik=async()=>{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await rpc('abone_cik',{p_uc:s.endpoint});await s.unsubscribe()}delete K.bil;yaz()};
+/* başka cihazdan ya da tarayıcıdan gelen hesap */
+async function tasiAl(kod){
+ const r=await rpc('tasi_al',{p_kod:kod});if(r.durum!=='tamam')return false;
+ K.ben={anahtar:r.anahtar,kod:r.kod};K.ad=r.ad;for(const x of r.skorlar)K.gun[x.oyun][x.gun]={s:x.puan,t:x.sure,git:1};K.acik={};yaz();return true;
+}
+
 async function siraYukle(g,q){
- const e=$('sr'),n=nesil;if(!e)return;if(!K.ben){e.innerHTML=katilKutu('Bugün kaçıncı oldun?');$('ad').value=K.ad;return}
+ const e=$('sr'),n=nesil;if(!e)return;K.sg=q;if(!K.ben){e.innerHTML=katilKutu('Bugün kaçıncı oldun?');$('ad').value=K.ad;return}
  e.innerHTML='<p>Sıralama geliyor…</p>';
  try{await gonder();const r=await rpc('siralama',{p_anahtar:K.ben.anahtar,p_oyun:g,p_gun:q});if(nesil!==n)return;
   const[a,b]=siraCumle(r),L=r.arkadaslar||[];let i=0;
-  e.innerHTML=`<h2>${esc(a)}</h2><p>${esc(b)}</p><h3>Arkadaşların bugün</h3><ol class="liste">${L.map(x=>`<li class="${x.ben?'ben':''}"><b>${x.oynadi?++i:''}</b><span>${x.ben?'Sen':esc(x.ad)}</span>${x.oynadi?`<em>${esc(G[g].yaz(+x.puan))}</em><small>${esc(zaman(+x.sure))}</small>`:'<small class="yok2">henüz oynamadı</small>'}</li>`).join('')}</ol>${L.length<2?'<p>Listede yalnız sen varsın. Bir arkadaşını ekle.</p>':''}<button class="ikinci" data-a="ark">Arkadaş ekle</button>${uyari()}`;
+  e.innerHTML=`<h2>${esc(a)}</h2><p>${esc(b)}</p><h3>Arkadaşların bugün</h3><ol class="liste">${L.map(x=>`<li class="${x.ben?'ben':''}"><b>${x.oynadi?++i:''}</b><span>${x.ben?'Sen':esc(x.ad)}</span>${x.oynadi?`<em>${esc(G[g].yaz(+x.puan))}</em><small>${esc(zaman(+x.sure))}</small>${x.ben||!x.id?(L.some(y=>y.id&&y.oynadi)?'<i class="bos"></i>':''):`<button class="tp ${x.tepki?'atti':''}" data-a="tepki" data-id="${esc(x.id)}" aria-label="${esc(x.ad)} için emoji seç">${esc(x.tepki||'😂')}</button>`}`:'<small class="yok2">henüz oynamadı</small>'}</li>`).join('')}</ol>${(r.gelen||[]).length?`<p class="gelen">${r.gelen.map(x=>`${esc(x.ad)} sana ${esc(x.emoji)} attı`).join('<br>')}</p>`:''}${L.length<2?'<p>Listede yalnız sen varsın. Bir arkadaşını ekle.</p>':''}<button class="ikinci" data-a="ark">Arkadaş ekle</button>`;haftaYukle();
  }catch(h){if(nesil===n)e.innerHTML='<h2>Sıralama gelmedi</h2><p>İnternetini kontrol et. Sonucun kayıtlı, kaybolmaz.</p><button class="ikinci" data-a="yenile">Yeniden dene</button>'}
 }
 
@@ -457,8 +493,8 @@ async function siraYukle(g,q){
 const GB={k:kesBasla,b:bakBasla};let snc=null;
 function ana(){
  temiz('ana');const n=bugun(),z=nesil;
- $('m').innerHTML=Object.keys(G).map(g=>{const s=K.gun[g][n],r=seri(g);return`<button class="bant ${g}" data-g="${g}"><span><h2>${G[g].ad}</h2>${{k:'Kes, ama iki parça eşit olsun.',b:'Ezberle, tepsi dönsün, yerini bul.'}[g]}<b>${s?`Bugün: ${G[g].yaz(s.s)}`:K.acik[g]&&K.acik[g].id==='g'+n?'Yarım kaldı, devam et':'Bugünkünü oyna'}${r>1?`, ${r} gün seri`:''}</b></span>${R[g]}</button>`}).join('')+'<div class="alt"><button data-a="ark" id="arkd">Arkadaşlar</button></div>';afis(document.querySelector('canvas.afis'));
- if(K.ben)gonder().catch(()=>{}).then(()=>rpc('arkadaslarim',{p_anahtar:K.ben.anahtar})).then(r=>{if(nesil===z&&r.istekler.length)$('arkd').textContent=`Arkadaşlar, ${r.istekler.length} yeni istek`}).catch(()=>{});
+ $('m').innerHTML=Object.keys(G).map(g=>{const s=K.gun[g][n];return`<button class="bant ${g}" data-g="${g}"><span><h2>${G[g].ad}</h2>${{k:'Kes, ama iki parça eşit olsun.',b:'Ezberle, tepsi dönsün, yerini bul.'}[g]}<b>${s?`Bugün: ${G[g].yaz(s.s)}`:K.acik[g]&&K.acik[g].id==='g'+n?'Yarım kaldı, devam et':'Bugünkünü oyna'}</b></span>${R[g]}</button>`}).join('')+`<div class="alt"><button class="ates" data-a="alev" aria-label="Alevli serim">${alevSvg(alevHesap(n).bugun)}${alevHesap(n).n} gün</button>`+'<button data-a="ark" id="arkd">Arkadaşlar</button></div>';afis(document.querySelector('canvas.afis'));
+ if(K.ben)gonder().catch(()=>{}).then(()=>rpc('arkadaslarim',{p_anahtar:K.ben.anahtar})).then(r=>{const y=r.istekler.length+(r.tepkiler||[]).filter(t=>t.id>(K.gt||0)).length;if(nesil===z&&y)$('arkd').textContent=`Arkadaşlar, ${y} yeni`}).catch(()=>{});
 }
 function giris(g){
  temiz(g);const n=bugun(),s=K.gun[g][n];snc=g;
@@ -473,8 +509,8 @@ function bitis(g,id,s,ayr,t){
  temiz(g);snc=g;const o=G[g],gun=id[0]==='g',gn=Object.values(K.gun[g]).map(x=>x.s),en=Math.max(s,...gn);
  $('m').innerHTML=`<div class="top">${ik('geri','Ana ekran')}<b style="font-size:20px">${o.ad}${gun?'':', antrenman'}</b><span style="width:48px"></span></div>
  <div class="kutu"><div class="dev">${o.yaz(s)}</div><p>${{k:'puan, 100 üstünden',b:'doğru bildin'}[g]}, ${zaman(t)} sürdü</p>
- ${typeof ayr==='number'?`<p style="margin-top:6px">Seviye ${ayr} durağın oldu.</p>`:ayr?`<div class="puanlar">${ayr.map(x=>`<i style="background:var(--z)">${ond(x/10)}</i>`).join('')}</div>`:''}${gun?`<div class="ist"><div><b>${seri(g)} gün</b>serin</div><div><b>${o.yaz(en)}</b>en iyin</div><div><b>${gn.length}</b>oynadığın gün</div></div>`:''}</div>
- ${gun?'<div class="kutu" id="sr" aria-live="polite"></div>':''}
+ ${typeof ayr==='number'?`<p style="margin-top:6px">Seviye ${ayr} durağın oldu.</p>`:ayr?`<div class="puanlar">${ayr.map(x=>`<i style="background:var(--z)">${ond(x/10)}</i>`).join('')}</div>`:''}${gun?`<div class="ist"><div><b>${o.yaz(en)}</b>en iyin</div><div><b>${gn.length}</b>oynadığın gün</div></div>${yarin(g)}`:''}</div>
+ ${gun?'<div class="kutu" id="sr" aria-live="polite"></div>'+alevKutu()+'<div class="kutu" id="hf" hidden></div>'+(K.ben&&!K.bil&&['ac','ios'].includes(bilDurum())?bilKutu():''):''}
  <div class="row"><button data-a="antr">Antrenman yap</button><button data-a="geri">Diğer oyunlar</button></div>`;
  if(gun)siraYukle(g,+id.slice(1));
 }
@@ -483,19 +519,29 @@ async function arkEkran(not=''){
  if(!K.ben){$('m').innerHTML=bas+`<div class="kutu">${katilKutu('Önce adını yaz')}</div>`;$('ad').value=K.ad;return}
  $('m').innerHTML=bas+'<div class="kutu"><p>Geliyor…</p></div>';
  let r;try{r=await rpc('arkadaslarim',{p_anahtar:K.ben.anahtar})}catch(e){if(nesil===n)$('m').innerHTML=bas+'<div class="kutu"><h2>Arkadaşların gelmedi</h2><p>İnternetini kontrol et.</p><button class="ikinci" data-a="ark">Yeniden dene</button></div>';return}
- if(nesil!==n)return;const sat=(x,d)=>`<li><span>${esc(x.ad)}</span>${d}</li>`,dg=(a,x,y)=>`<button data-a="${a}" data-id="${esc(x.id)}">${y}</button>`;
- $('m').innerHTML=bas+(r.istekler.length?`<div class="kutu"><h2>Seni eklemek isteyenler</h2><ul class="liste">${r.istekler.map(x=>sat(x,dg('kabul',x,'Kabul et')+dg('ret',x,'Sil'))).join('')}</ul></div>`:'')+
+ if(nesil!==n)return;const T=r.tepkiler||[],yeniT=T.filter(t=>t.id>(K.gt||0));if(T.length){K.gt=Math.max(K.gt||0,...T.map(t=>t.id));yaz()}const sat=(x,d)=>`<li><span>${esc(x.ad)}</span>${d}</li>`,dg=(a,x,y)=>`<button data-a="${a}" data-id="${esc(x.id)}">${y}</button>`;
+ $('m').innerHTML=bas+(yeniT.length?`<div class="kutu"><h2>Sana gelenler</h2><p class="gelen">${yeniT.map(t=>`${esc(t.ad)} sana ${esc(t.emoji)} attı (${G[t.oyun].ad})`).join('<br>')}</p></div>`:'')+(r.istekler.length?`<div class="kutu"><h2>Seni eklemek isteyenler</h2><ul class="liste">${r.istekler.map(x=>sat(x,dg('kabul',x,'Kabul et')+dg('ret',x,'Sil'))).join('')}</ul></div>`:'')+
  `<div class="kutu"><h2>Arkadaş ekle</h2><label for="akod">Arkadaşının kodu</label><div class="row" style="margin:0"><input id="akod" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 harf"><button data-a="ekle" style="flex:none;background:var(--ink);color:#fff">Ekle</button></div><p id="msg2" aria-live="polite">${esc(not)}</p>
  ${r.bekleyen.length?`<p>Kabul bekleyen kodlar: ${r.bekleyen.map(esc).join(', ')}</p>`:''}<p style="margin-top:14px">Senin kodun</p><div class="row" style="margin:0;align-items:center"><b class="kodum" id="kodum">${esc(r.kod)}</b><button data-a="kopya" style="flex:none">Kopyala</button></div></div>
- <div class="kutu"><h2>${r.arkadaslar.length?`${r.arkadaslar.length} arkadaşın var`:'Henüz arkadaşın yok'}</h2>${r.arkadaslar.length?`<ul class="liste">${r.arkadaslar.map(x=>sat(x,dg('cikar',x,'Çıkar'))).join('')}</ul>`:'<p>Kodunu bir arkadaşına ver ya da onunkini yukarı yaz.</p>'}<p style="margin-top:12px;font-size:15px">Skorunu ve süreni yalnızca bu listedekiler görür.</p>${uyari()}</div>
- <div class="kutu"><label for="yad" style="margin-top:0">Adın</label><div class="row" style="margin:0"><input id="yad" maxlength="16" autocomplete="off"><button data-a="adim" style="flex:none">Kaydet</button></div><button class="ikinci" data-a="hsil">Hesabımı ve skorlarımı sil</button></div>`;
- $('yad').value=r.ad;
+ <div class="kutu"><h2>${r.arkadaslar.length?`${r.arkadaslar.length} arkadaşın var`:'Henüz arkadaşın yok'}</h2>${r.arkadaslar.length?`<ul class="liste">${r.arkadaslar.map(x=>sat(x,dg('cikar',x,'Çıkar'))).join('')}</ul>`:'<p>Kodunu bir arkadaşına ver ya da onunkini yukarı yaz.</p>'}<p style="margin-top:12px;font-size:15px">Skorunu ve süreni yalnızca bu listedekiler görür.</p></div>
+ <div class="kutu" id="hf" hidden></div>${bilKutu()}
+ <div class="kutu"><label for="yad" style="margin-top:0">Adın</label><div class="row" style="margin:0"><input id="yad" maxlength="16" autocomplete="off"><button data-a="adim" style="flex:none">Kaydet</button></div><button class="ikinci" data-a="tasi">Başka telefona taşı</button><button class="ikinci" data-a="hsil">Hesabımı ve skorlarımı sil</button></div>`;
+ $('yad').value=r.ad;haftaYukle();
 }
 const hataYaz=t=>{if($('msg2'))$('msg2').textContent=t},AG='Olmadı, internetini kontrol edip yeniden dene.';
 /* silme düğmeleri ikinci dokunuşta çalışır */
 const emin=(b,y)=>{if(b.dataset.emin)return true;b.dataset.emin=1;b.textContent=y;return false};
 const isle=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{await f()}catch(e){hataYaz(AG);b.disabled=false}};
 const E={geri:ana,gun:()=>GB[snc]('g'+bugun()),sonuc:()=>{const x=K.gun[snc][bugun()];bitis(snc,'g'+bugun(),x.s,null,x.t)},antr:()=>GB[snc]('p'+(Math.random()*9e6|0)),
+ tepki:b=>{const li=b.closest('li'),v=li.nextElementSibling,ac=!(v&&v.classList.contains('emo'));document.querySelectorAll('.emo').forEach(e=>e.remove());if(!ac)return;const s=document.createElement('li');s.className='emo';s.innerHTML=EMO.map(e=>`<button data-a="at" data-id="${esc(b.dataset.id)}" data-e="${e}" aria-label="${e} gönder">${e}</button>`).join('');li.after(s)},
+ at:async b=>{const s=b.closest('li'),t=s.previousElementSibling.querySelector('[data-a=tepki]'),L=[...s.querySelectorAll('button')];if(L[0].disabled)return;L.forEach(x=>x.disabled=true);try{await rpc('tepki_yaz',{p_anahtar:K.ben.anahtar,p_id:b.dataset.id,p_oyun:snc,p_gun:K.sg||bugun(),p_emoji:b.dataset.e});t.textContent=b.dataset.e;t.classList.add('atti');s.remove();uyar(b.dataset.e+' gönderildi')}catch(e){L.forEach(x=>x.disabled=false);uyar('Gönderilemedi, yeniden dene')}},
+ bilAc:async b=>{if(b.disabled)return;b.disabled=true;let i;try{i=await Notification.requestPermission();if(i!=='granted'){bilYenile();if(i==='default')bilYaz('İzin verilmedi. İstediğinde yeniden deneyebilirsin.');return}await aboneOl();bilYenile();uyar('Bildirimler açıldı')}catch(e){b.disabled=false;bilYaz('Açılamadı. İnternetini kontrol et; olmazsa Chrome’dan dene.')}},
+ bilKapa:async b=>{b.disabled=true;try{await aboneCik();bilYenile()}catch(e){b.disabled=false;bilYaz(AG)}},
+ iosYol:async b=>{b.disabled=true;try{const r=await rpc('tasi_ver',{p_anahtar:K.ben.anahtar});history.replaceState(history.state,'','#t='+r.kod);$('bil').innerHTML='<h2>Üç adım</h2><ol class="adim"><li>Safari’de <b>Paylaş</b> düğmesine dokun.</li><li><b>Ana Ekrana Ekle</b>’yi seç.</li><li>Oyunu ana ekrandan aç, Arkadaşlar’da <b>Bildirimleri aç</b>’a dokun.</li></ol><p class="kucuk">Bu ekrandan ayrılmadan ekle, hesabın da gelsin. Gelmezse “Hesabım var” deyip şu kodu yaz:</p><b class="kodum">'+esc(r.kod)+'</b>'}catch(e){b.disabled=false;bilYaz(AG)}},
+ tasi:async b=>{b.disabled=true;try{const r=await rpc('tasi_ver',{p_anahtar:K.ben.anahtar}),d=document.createElement('div');d.innerHTML=`<p style="margin-top:10px">Yeni telefonda “Hesabım var” deyip bu kodu yaz. 24 saat geçerli, bir kez kullanılır. <b>Kimseye verme.</b></p><b class="kodum">${esc(r.kod)}</b>`;b.replaceWith(d)}catch(e){b.disabled=false;uyar(AG)}},
+ hesap:b=>{const e=b.closest('.kutu');e.innerHTML='<h2>Hesabım var</h2><label for="tkod">Taşıma kodu</label><input id="tkod" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8 harf"><p id="msg2" class="hata" aria-live="polite"></p><button class="big" data-a="tasiGir">Hesabımı getir</button><p class="kucuk">Kodu eski telefonunda Arkadaşlar ekranının en altından alırsın.</p>'},
+ tasiGir:b=>isle(b,async()=>{if(await tasiAl($('tkod').value)){uyar('Hoş geldin, '+K.ad);arkEkran()}else{hataYaz('Kod yanlış ya da süresi geçmiş.');b.disabled=false}}),
+ alev:()=>{temiz('ark');$('m').innerHTML=`<div class="top">${ik('geri','Geri')}<b>Alevim</b><span style="width:48px"></span></div>${alevKutu()}<div class="kutu"><h2>Nasıl işliyor?</h2><p>İki oyundan birini oynadığın her gün alev bir gün büyür. Her hafta bir gün kaçırabilirsin, alev yanmaya devam eder. Aynı hafta ikinci günü kaçırırsan söner. Antrenman sayılmaz.</p></div>`},
  ark:()=>arkEkran(),yenile:()=>siraYukle(snc,bugun()),
  katil:b=>isle(b,async()=>{const a=$('ad').value.trim();if(!a){hataYaz('Bir ad yaz.');b.disabled=false;return}const r=await rpc('uye_ol',{p_ad:a});K.ben={anahtar:r.anahtar,kod:r.kod};K.ad=r.ad;yaz();$('sr')?siraYukle(snc,bugun()):arkEkran()}),
  ekle:b=>isle(b,async()=>{const r=await rpc('arkadas_ekle',{p_anahtar:K.ben.anahtar,p_kod:$('akod').value}),m={istek:'İstek gitti. Kabul edince listende görünür.',arkadas:'Artık arkadaşsınız!',zaten:'Zaten arkadaşsınız.',kendin:'Bu senin kodun.',yok:'Böyle bir kod yok, harfleri kontrol et.',cok:'Bekleyen çok isteğin var, önce onlar yanıtlansın.'}[r.durum];if(r.durum==='istek'||r.durum==='arkadas')arkEkran(m);else{hataYaz(m);b.disabled=false}}),
@@ -503,11 +549,15 @@ const E={geri:ana,gun:()=>GB[snc]('g'+bugun()),sonuc:()=>{const x=K.gun[snc][bug
  ret:b=>isle(b,async()=>{await rpc('istek_cevap',{p_anahtar:K.ben.anahtar,p_id:b.dataset.id,p_kabul:false});arkEkran()}),
  cikar:b=>emin(b,'Emin misin?')&&isle(b,async()=>{await rpc('arkadas_sil',{p_anahtar:K.ben.anahtar,p_id:b.dataset.id});arkEkran()}),
  adim:b=>isle(b,async()=>{const a=$('yad').value.trim();if(a){const r=await rpc('ad_degis',{p_anahtar:K.ben.anahtar,p_ad:a});K.ad=r.ad;yaz();b.textContent='Kaydedildi'}b.disabled=false}),
- hsil:b=>emin(b,'Geri dönüşü yok. Silmek için yine dokun')&&isle(b,async()=>{await rpc('hesabi_sil',{p_anahtar:K.ben.anahtar});delete K.ben;for(const g of['k','b'])for(const q in K.gun[g])K.gun[g][q].git=2;yaz();ana()}),
+ hsil:b=>emin(b,'Geri dönüşü yok. Silmek için yine dokun')&&isle(b,async()=>{if(K.bil)try{await aboneCik()}catch(e){}await rpc('hesabi_sil',{p_anahtar:K.ben.anahtar});delete K.ben;delete K.gt;for(const g of['k','b'])for(const q in K.gun[g])K.gun[g][q].git=2;yaz();ana()}),
  kopya:async b=>{try{await navigator.clipboard.writeText($('kodum').textContent);b.textContent='Kopyalandı'}catch(e){b.textContent='Elle seç'}}};
 addEventListener('click',e=>{const t=e.target.closest('button,[data-d]');if(!t)return;if(t.dataset.a)E[t.dataset.a](t);else if(t.dataset.g)giris(t.dataset.g);else if(t.dataset.d!=null)bakDokun(+t.dataset.d)});
 addEventListener('resize',()=>{if($('tuval'))kesCiz()});
+/* ana ekrana eklenen uygulama ilk açılışta hesabı tek kullanımlık kodla alır; normal sekmede asla kendiliğinden almaz */
+const tk=/^#t=([A-Z2-9]{8})$/.exec(location.hash);
 ana();
-window.__t={menu,menuKur,MOD,TIP,resimYap,akt,cozKes,sekil,alan,orta,HAVUZ,rng,kesPuan,bol,kenarda,turKur,tohum,TUR,siraCumle,zaman,bugun,K:()=>K,k:()=>k,b:()=>b};
+if(tk&&uygulama()&&!K.ben)tasiAl(tk[1]).then(o=>{if(o)arkEkran()}).catch(()=>{});
+if(K.bil&&K.ben&&K.bil!==bugun()&&bilDurum()==='acik')aboneOl().catch(()=>{});
+window.__t={alevHesap,bilDurum,tasiAl,menu,menuKur,MOD,TIP,resimYap,akt,cozKes,sekil,alan,orta,HAVUZ,rng,kesPuan,bol,kenarda,turKur,tohum,TUR,siraCumle,zaman,bugun,K:()=>K,k:()=>k,b:()=>b};
 }
 </script></body></html>
